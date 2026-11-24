@@ -1,0 +1,32 @@
+<!-- This snippet of code displays a list of tasks in a to-do application. It shows the title and description of each task, along with its completion status. Users can add new tasks, edit existing ones, or delete them. Django template tags are used to display
+task information dynamically and handle cases where the task list is empty. -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Todo List</title>
+</head>
+<body>
+    <h1>My Todo List</h1>
+
+    <a href="{% url 'todo_create' %}">Add New Task</a>
+
+    {% for todo in todos %}
+        <h3>{{ todo.title }}</h3>
+        <p>{{ todo.description }}</p>
+
+        {% if todo.completed %}
+            <p>Status: Completed</p>
+        {% else %}
+            <p>Status: Pending</p>
+        {% endif %}
+
+        <a href="{% url 'todo_update' todo.pk %}">Edit</a>
+        <a href="{% url 'todo_delete' todo.pk %}">Delete</a>
+
+        <hr>
+    {% empty %}
+        <p>No tasks have been added yet.</p>
+    {% endfor %}
+</body>
+</html>

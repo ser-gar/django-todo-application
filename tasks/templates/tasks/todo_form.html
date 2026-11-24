@@ -1,0 +1,21 @@
+<!--This Django template provides a form for creating and updating tasks in the Todo application. The form uses the POST method to submit the data, and it includes a CSRF token for security. The form fields are rendered using Django's form rendering system, and there is a submit button to save the task. Additionally, there is a link that allows users to navigate back to the main to-do list page. -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add a Todo</title>
+</head>
+<body>
+    <h1>Add a New Task</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Task</button>
+    </form>
+
+    <a href="{% url 'todo_list' %}">Back to Todo List</a>
+</body>
+</html>

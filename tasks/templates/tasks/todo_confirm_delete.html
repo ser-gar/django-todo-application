@@ -1,0 +1,19 @@
+<!--This snippet of code is a Django template for confirming the deletion of a task in a to-do application. It displays a confirmation message asking the user if they are sure they want to delete the specified task, and provides a form with a submit button to confirm the deletion. There is also a link to cancel the action and return to the task list. -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirm Delete</title>
+</head>
+<body>
+    <h1>Delete Task</h1>
+
+    <p>Are you sure you want to delete "{{ todo.title }}"?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+    </form>
+
+    <a href="{% url 'todo_list' %}">Cancel</a>
+</body>
+</html>
